@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Космическая добыча</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Стартовый экран -->
+  <div id="start-screen" class="screen">
+    <h1>Космическая добыча</h1>
+    <p>Управляй модулем на астероиде: добывай руду, улучшай оборудование и открой следующий сектор.</p>
+    <ul>
+      <li>Кликни «Добыть», чтобы получить руду.</li>
+      <li>Покупай улучшения, чтобы добывать быстрее.</li>
+      <li>Цель: накопить 500 руды.</li>
+    </ul>
+    <button id="btn-start">Начать игру</button>
+  </div>
+
+  <!-- Игровой экран -->
+  <div id="game-screen" class="screen hidden">
+    <div class="header">
+      <div>Руда: <span id="ore-count">0</span></div>
+      <div>Перегрев: <span id="heat-percent">0</span>%</div>
+    </div>
+
+    <div id="main-action">
+      <button id="btn-mine" disabled>Добыть (перегрев!)</button>
+      <p id="heat-warning" class="warning hidden">Модуль перегрет! Подождите...</p>
+    </div>
+
+    <section class="upgrades">
+      <h2>Улучшения</h2>
+      <div class="upgrade-item" data-type="per-click">
+        <span>Больше руды за клик (+1)</span>
+        <div class="price" data-base="10">Цена: <span class="cost">10</span> руды</div>
+        <button class="btn-buy">Купить</button>
+      </div>
+      <div class="upgrade-item" data-type="auto-ore">
+        <span>Авто-добыча (+1/сек)</span>
+        <div class="price" data-base="20">Цена: <span class="cost">20</span> руды</div>
+        <button class="btn-buy">Купить</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Экран победы -->
+  <div id="win-screen" class="screen hidden">
+    <h1>Следующий сектор открыт!</h1>
+    <p>Ты добыл достаточно руды, чтобы двигаться дальше.</p>
+    <button id="btn-restart">Играть заново</button>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
